@@ -80,7 +80,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:clamp(48px,7vw,80px);line-h
 /* teaching */
 .sub.first{margin-top:0}
 .cv-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.cv-list li{display:grid;grid-template-columns:110px 1fr 240px;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cv-list li{display:grid;grid-template-columns:110px 1fr 300px;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .what{font-family:var(--sans);font-weight:600;font-size:17.5px;line-height:1.35;margin:0}
 .meta{margin:2px 0 0;font-size:16px;color:var(--muted)}
@@ -101,6 +101,52 @@ h1{font-family:var(--sans);font-weight:700;font-size:clamp(48px,7vw,80px);line-h
   .hero{padding-top:40px;gap:40px}
   .pubs li{grid-template-columns:1fr;gap:2px}
 }
-@media (max-width:560px){ nav a:nth-child(1),nav a:nth-child(3),nav a:nth-child(4){display:none} body{font-size:17.5px} .feature::after{display:none} }
+@media (max-width:560px){ nav a:not([href="#publications"]):not([href="#contact"]){display:none} .brand{white-space:nowrap} body{font-size:17.5px} .feature::after{display:none} }
 .art{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--accent);padding:3px 8px;border-radius:2px;white-space:nowrap}
 .art:hover{background:var(--ink);color:#fff}
+.extra{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.extra .art{margin-left:0}
+.art.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.art.alt:hover{background:var(--accent);color:#fff}
+.qual{font-weight:500;font-size:.8em;color:var(--muted)}
+
+/* research themes */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.themes-title{grid-column:1/-1;font-family:var(--sans);font-size:15px;color:var(--muted);margin:0;font-weight:600}
+.themes article{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:14px 16px}
+.themes h4{font-family:var(--sans);font-size:16px;line-height:1.25;margin:0 0 6px}
+.themes p{margin:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.themes .rel{margin-top:8px;font-size:14.5px}
+
+/* abstracts */
+.abs{grid-column:3;margin-top:8px}
+.abs summary{display:inline-block;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:3px 8px;border-radius:2px;list-style:none}
+.abs summary::-webkit-details-marker{display:none}
+.abs summary::before{content:"+ "}
+.abs[open] summary::before{content:"– "}
+.abs summary:hover{border-color:var(--accent);color:var(--accent)}
+.abs p{margin:10px 0 4px;padding:12px 16px;background:#fff;border-left:3px solid var(--accent);font-size:16.5px;line-height:1.55}
+
+/* working papers */
+.wp{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:wp}
+.wp li{padding:16px 0 16px 48px;border-bottom:1px solid var(--line);position:relative;counter-increment:wp}
+.wp li::before{content:counter(wp,decimal-leading-zero);position:absolute;left:0;top:19px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+.wp .sum{margin:4px 0 0;font-size:16.5px}
+.wp .meta{margin:4px 0 0;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* data */
+.data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.data-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);padding:20px 22px;display:flex;flex-direction:column}
+.data-card .tag{margin:0 0 8px}
+.data-card h3{font-family:var(--sans);font-size:18px;line-height:1.3;margin:0 0 8px}
+.data-card p{margin:0 0 12px;font-size:16px}
+.data-card p:last-child{margin:auto 0 0}
+.data-card .art{margin-left:0}
+
+nav{gap:20px}
+@media (max-width:1100px){nav a[href="#talks"],nav a[href="#data"]{display:none}}
+@media (max-width:860px){.themes,.data-grid{grid-template-columns:1fr}.abs{grid-column:1}}
+.data-card p.tag{font-size:11px;margin:0 0 8px}
+h1{white-space:nowrap;font-size:clamp(30px,5.2vw,64px)}
+.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.data-grid{grid-template-columns:1fr}}
